@@ -84,12 +84,25 @@ const skills = skillsByLang[lang];
 
 const spokenLanguages = [t('about.lang.1'), t('about.lang.2'), t('about.lang.3'), t('about.lang.4')];
 
+// Tech roles come first and carry more visual weight than the career before tech.
 const timeline = [
-  { period: t('about.timeline.0.period'), role: t('about.timeline.0') },
-  { period: '2023–2026', role: t('about.timeline.1') },
-  { period: '2018–2022', role: t('about.timeline.2') },
-  { period: '2014–2018', role: t('about.timeline.3') },
-  { period: '2005–2011', role: t('about.timeline.4') },
+  {
+    heading: t('about.timeline.tech'),
+    primary: true,
+    items: [
+      { period: t('about.timeline.0.period'), role: t('about.timeline.0') },
+      { period: '2023–2026', role: t('about.timeline.1') },
+      { period: '2018–2022', role: t('about.timeline.2') },
+    ],
+  },
+  {
+    heading: t('about.timeline.before'),
+    primary: false,
+    items: [
+      { period: '2014–2018', role: t('about.timeline.3') },
+      { period: '2005–2011', role: t('about.timeline.4') },
+    ],
+  },
 ];
 ---
 
@@ -251,18 +264,29 @@ const timeline = [
             <p class="font-medium text-ink">{t('about.open')}</p>
           </div>
 
-          <ol class="mt-8 space-y-3 border-t border-line pt-6">
+          <div class="mt-8 space-y-6 border-t border-line pt-6">
             {
-              timeline.map((item) => (
-                <li class="flex flex-col gap-1 sm:flex-row sm:gap-4">
-                  <span class="shrink-0 font-mono text-xs text-accent sm:w-24">
-                    {item.period}
-                  </span>
-                  <span class="text-sm text-muted">{item.role}</span>
-                </li>
+              timeline.map((group) => (
+                <div>
+                  <h3 class="mb-3 font-mono text-xs uppercase tracking-widest text-muted">
+                    {group.heading}
+                  </h3>
+                  <ol class="space-y-3">
+                    {group.items.map((item) => (
+                      <li class="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                        <span class="shrink-0 font-mono text-xs text-accent sm:w-24">
+                          {item.period}
+                        </span>
+                        <span class={group.primary ? 'text-sm text-ink' : 'text-[13px] text-muted'}>
+                          {item.role}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
               ))
             }
-          </ol>
+          </div>
 
           <div class="mt-6 flex flex-col gap-1 border-t border-line pt-6 sm:flex-row sm:gap-4">
             <h3 class="shrink-0 font-mono text-xs text-accent sm:w-24">{t('about.languages')}</h3>

@@ -63,7 +63,7 @@ export const ui = {
 
     'about.heading': 'About',
     'about.subheading': 'Background and career path.',
-    'about.open': 'Available for freelance projects and QA roles, in Barcelona and remotely.',
+    'about.open': 'Open to QA roles and freelance projects, in Barcelona and remotely.',
     'about.p1':
       "I'm a QA Engineer covering the whole quality cycle: from requirements analysis to manual testing (functional, exploratory, regression), from test automation to bug triage, using AI where it genuinely saves time. I also have experience leading teams in Agile, Scrum and Kanban environments.",
     'about.p2':
@@ -74,6 +74,8 @@ export const ui = {
       "I hold a BA in Art History & Cultural Heritage (Università degli Studi di Cagliari) and a Master's in Cultural Management (Universitat de Barcelona), and I'm particularly drawn to projects with social impact.",
     'about.linkedin': 'Connect on LinkedIn',
     'about.languages': 'Languages',
+    'about.timeline.tech': 'Tech',
+    'about.timeline.before': 'Before tech',
     'about.lang.1': 'Italian (native)',
     'about.lang.2': 'Spanish',
     'about.lang.3': 'Catalan',
@@ -190,7 +192,7 @@ export const ui = {
 
     'about.heading': 'Sobre mí',
     'about.subheading': 'Trayectoria profesional.',
-    'about.open': 'Disponible para proyectos freelance y nuevas oportunidades en QA, en Barcelona y en remoto.',
+    'about.open': 'Disponible para nuevas oportunidades en QA y proyectos freelance, en Barcelona y en remoto.',
     'about.p1':
       'Soy QA Engineer y cubro todo el ciclo de la calidad: del análisis de requisitos al testing manual (funcional, exploratorio, de regresión), de la automatización al triage de bugs, usando IA donde de verdad ahorra tiempo. También tengo experiencia liderando equipos en entornos Agile, Scrum y Kanban.',
     'about.p2':
@@ -201,6 +203,8 @@ export const ui = {
       'Tengo un grado en Historia del Arte y Patrimonio Cultural (Università degli Studi di Cagliari) y un Máster en Gestión Cultural (Universitat de Barcelona), y me atraen especialmente los proyectos con impacto social.',
     'about.linkedin': 'Conectar en LinkedIn',
     'about.languages': 'Idiomas',
+    'about.timeline.tech': 'Tech',
+    'about.timeline.before': 'Antes del tech',
     'about.lang.1': 'Italiano (nativo)',
     'about.lang.2': 'Español',
     'about.lang.3': 'Catalán',
@@ -317,7 +321,7 @@ export const ui = {
 
     'about.heading': 'Chi sono',
     'about.subheading': 'Formazione e percorso professionale.',
-    'about.open': 'Disponibile per progetti freelance e ruoli QA, a Barcellona e da remoto.',
+    'about.open': 'Disponibile per ruoli QA e progetti freelance, a Barcellona e da remoto.',
     'about.p1':
       'Sono un QA Engineer e copro l’intero ciclo della qualità: dall’analisi dei requisiti al testing manuale (funzionale, esplorativo, di regressione), dall’automazione al triage dei bug, usando l’IA dove fa davvero risparmiare tempo. Ho anche esperienza nella guida di team in contesti Agile, Scrum e Kanban.',
     'about.p2':
@@ -328,6 +332,8 @@ export const ui = {
       'Ho una laurea in Storia dell’Arte e Beni Culturali (Università degli Studi di Cagliari) e un Master in Gestione Culturale (Universitat de Barcelona), e mi appassionano in particolare i progetti con impatto sociale.',
     'about.linkedin': 'Collegati su LinkedIn',
     'about.languages': 'Lingue',
+    'about.timeline.tech': 'Tech',
+    'about.timeline.before': 'Prima del tech',
     'about.lang.1': 'Italiano (madrelingua)',
     'about.lang.2': 'Spagnolo',
     'about.lang.3': 'Catalano',

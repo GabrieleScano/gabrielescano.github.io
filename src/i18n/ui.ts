@@ -83,10 +83,10 @@ export const ui = {
       'Freelance Consultant - QA, Functional Analysis & Web Development',
     'about.timeline.1':
       'QA Engineer - Basetis · Manual and automated testing, team management',
-    'about.timeline.2': 'Frontend Developer - GFT Group',
+    'about.timeline.2': 'Frontend Developer - GFT Group · Web development in Agile projects',
     'about.timeline.3':
       'Customer service & international relations - Airbnb, Booking.com, Institut Marquès',
-    'about.timeline.4': 'Cultural management - Fundació Mies van der Rohe, Theatre & Dance',
+    'about.timeline.4': 'Cultural management - Fundació Mies van der Rohe, Sónar, OFFF, YellowKorner',
 
     'contact.cta': "Let's talk",
     'contact.email.write': 'Email',
@@ -210,10 +210,10 @@ export const ui = {
       'Consultor freelance - QA, análisis funcional y desarrollo web',
     'about.timeline.1':
       'QA Engineer - Basetis · Testing manual y automatizado, gestión de equipo',
-    'about.timeline.2': 'Frontend Developer - GFT Group',
+    'about.timeline.2': 'Frontend Developer - GFT Group · Desarrollo web en proyectos Agile',
     'about.timeline.3':
       'Atención al cliente y relaciones internacionales - Airbnb, Booking.com, Institut Marquès',
-    'about.timeline.4': 'Gestión cultural - Fundació Mies van der Rohe, Teatro y Danza',
+    'about.timeline.4': 'Gestión cultural - Fundació Mies van der Rohe, Sónar, OFFF, YellowKorner',
 
     'contact.cta': 'Hablemos',
     'contact.email.write': 'Email',
@@ -337,10 +337,10 @@ export const ui = {
       'Consulente freelance - QA, analisi funzionale e sviluppo web',
     'about.timeline.1':
       'QA Engineer - Basetis · Testing manuale e automatizzato, gestione del team',
-    'about.timeline.2': 'Frontend Developer - GFT Group',
+    'about.timeline.2': 'Frontend Developer - GFT Group · Sviluppo web in progetti Agile',
     'about.timeline.3':
       'Assistenza clienti e relazioni internazionali - Airbnb, Booking.com, Institut Marquès',
-    'about.timeline.4': 'Gestione culturale - Fundació Mies van der Rohe, Teatro e Danza',
+    'about.timeline.4': 'Gestione culturale - Fundació Mies van der Rohe, Sónar, OFFF, YellowKorner',
 
     'contact.cta': 'Parliamone',
     'contact.email.write': 'Email',

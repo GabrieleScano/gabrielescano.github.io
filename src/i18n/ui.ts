@@ -57,6 +57,9 @@ export const ui = {
     'approach.ai.title': 'AI, with judgement',
     'approach.ai.body':
       'I use AI to accelerate test design and requirements review, always validated and bounded, never replacing engineering judgement.',
+    'approach.exploratory.title': 'exploratory testing',
+    'approach.exploratory.body':
+      "Automation guards what we already know; exploration finds what we don't. Testing Menú Escolar by hand surfaced a keyboard-focus leak from its modal sheets that no automated check had caught: it's now fixed and covered by a regression test.",
 
     'about.heading': 'About',
     'about.subheading': 'Background and career path.',
@@ -78,6 +81,8 @@ export const ui = {
     'about.timeline.0.period': '2026–present',
     'about.timeline.0': 'Freelance Consultant - Functional Analysis, QA & Web Development',
     'about.timeline.1': 'QA Engineer - Basetis',
+    'about.timeline.1.detail':
+      'Functional and regression testing across the QA cycle: requirements analysis, test case design, exploratory testing and bug reporting in Jira, alongside test automation, in Agile/Scrum teams.',
     'about.timeline.2': 'Frontend Developer - GFT Group',
     'about.timeline.3':
       'Customer service & international relations - Airbnb, Booking.com, Institut Marquès',
@@ -179,6 +184,9 @@ export const ui = {
     'approach.ai.title': 'IA, con criterio',
     'approach.ai.body':
       'Uso IA para acelerar el diseño de tests y la revisión de requisitos, siempre validada y acotada, sin sustituir nunca el criterio de ingeniería.',
+    'approach.exploratory.title': 'testing exploratorio',
+    'approach.exploratory.body':
+      'La automatización protege lo que ya sabemos; la exploración encuentra lo que no. Probando Menú Escolar a mano detecté una fuga del foco de teclado fuera de sus paneles modales que ningún check automático había visto: ya está corregida y cubierta por un test de regresión.',
 
     'about.heading': 'Sobre mí',
     'about.subheading': 'Trayectoria profesional.',
@@ -200,6 +208,8 @@ export const ui = {
     'about.timeline.0.period': '2026–hoy',
     'about.timeline.0': 'Consultor freelance - Análisis funcional, QA y desarrollo web',
     'about.timeline.1': 'QA Engineer - Basetis',
+    'about.timeline.1.detail':
+      'Testing funcional y de regresión en todo el ciclo de QA: análisis de requisitos, diseño de casos de prueba, testing exploratorio y reporte de bugs en Jira, junto con la automatización de tests, en equipos Agile/Scrum.',
     'about.timeline.2': 'Frontend Developer - GFT Group',
     'about.timeline.3':
       'Atención al cliente y relaciones internacionales - Airbnb, Booking.com, Institut Marquès',
@@ -301,6 +311,9 @@ export const ui = {
     'approach.ai.title': 'IA, con giudizio',
     'approach.ai.body':
       'Uso l’IA per accelerare la progettazione dei test e la revisione dei requisiti, sempre validata e circoscritta, senza mai sostituire il giudizio ingegneristico.',
+    'approach.exploratory.title': 'testing esplorativo',
+    'approach.exploratory.body':
+      'L’automazione protegge ciò che già sappiamo; l’esplorazione trova ciò che non sappiamo. Testando Menú Escolar a mano ho individuato una fuga del focus da tastiera fuori dai pannelli modali che nessun controllo automatico aveva rilevato: ora è corretta e coperta da un test di regressione.',
 
     'about.heading': 'Chi sono',
     'about.subheading': 'Formazione e percorso professionale.',
@@ -322,6 +335,8 @@ export const ui = {
     'about.timeline.0.period': '2026–oggi',
     'about.timeline.0': 'Consulente freelance - Analisi funzionale, QA e sviluppo web',
     'about.timeline.1': 'QA Engineer - Basetis',
+    'about.timeline.1.detail':
+      'Testing funzionale e di regressione lungo tutto il ciclo di QA: analisi dei requisiti, progettazione dei test case, testing esplorativo e bug reporting su Jira, insieme all’automazione dei test, in team Agile/Scrum.',
     'about.timeline.2': 'Frontend Developer - GFT Group',
     'about.timeline.3':
       'Assistenza clienti e relazioni internazionali - Airbnb, Booking.com, Institut Marquès',

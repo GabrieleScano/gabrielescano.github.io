@@ -86,7 +86,7 @@ const spokenLanguages = [t('about.lang.1'), t('about.lang.2'), t('about.lang.3')
 
 const timeline = [
   { period: t('about.timeline.0.period'), role: t('about.timeline.0') },
-  { period: '2023–2026', role: t('about.timeline.1'), detail: t('about.timeline.1.detail') },
+  { period: '2023–2026', role: t('about.timeline.1') },
   { period: '2018–2022', role: t('about.timeline.2') },
   { period: '2014–2018', role: t('about.timeline.3') },
   { period: '2005–2011', role: t('about.timeline.4') },
@@ -258,12 +258,7 @@ const timeline = [
                   <span class="shrink-0 font-mono text-xs text-accent sm:w-24">
                     {item.period}
                   </span>
-                  <span class="text-sm text-muted">
-                    {item.role}
-                    {'detail' in item && (
-                      <span class="mt-1 block text-[13px] leading-relaxed text-muted/90">{item.detail}</span>
-                    )}
-                  </span>
+                  <span class="text-sm text-muted">{item.role}</span>
                 </li>
               ))
             }
@@ -285,12 +280,12 @@ const timeline = [
               <dd class="mt-1.5 text-sm leading-relaxed text-ink/80">{t('approach.shiftleft.body')}</dd>
             </div>
             <div>
-              <dt class="font-mono text-sm text-accent">{t('approach.automation.title')}</dt>
-              <dd class="mt-1.5 text-sm leading-relaxed text-ink/80">{t('approach.automation.body')}</dd>
-            </div>
-            <div>
               <dt class="font-mono text-sm text-accent">{t('approach.exploratory.title')}</dt>
               <dd class="mt-1.5 text-sm leading-relaxed text-ink/80">{t('approach.exploratory.body')}</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-sm text-accent">{t('approach.automation.title')}</dt>
+              <dd class="mt-1.5 text-sm leading-relaxed text-ink/80">{t('approach.automation.body')}</dd>
             </div>
             <div>
               <dt class="font-mono text-sm text-accent">{t('approach.ai.title')}</dt>

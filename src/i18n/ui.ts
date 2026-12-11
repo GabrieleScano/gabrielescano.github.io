@@ -15,7 +15,7 @@ export const ui = {
 
     'home.page.title': 'Gabriele Scano, QA Engineer',
     'home.page.description':
-      'Freelance QA Engineer in Barcelona. Test automation with Playwright + TypeScript, shift-left functional analysis, and AI-augmented QA.',
+      'Freelance QA Engineer in Barcelona: from requirements analysis to manual and exploratory testing, through to test automation with Playwright + TypeScript.',
 
     'nav.projects': 'Projects',
     'nav.demo': 'Live demo',
@@ -65,7 +65,7 @@ export const ui = {
     'about.subheading': 'Background and career path.',
     'about.open': 'Available for freelance projects and QA roles, in Barcelona and remotely.',
     'about.p1':
-      "I'm a QA Engineer who combines functional testing and automation with AI tools across the whole QA cycle, from requirements analysis to test generation and bug triage. I also have experience leading teams in Agile, Scrum and Kanban environments.",
+      "I'm a QA Engineer covering the whole quality cycle: from requirements analysis to manual testing (functional, exploratory, regression), from test automation to bug triage, using AI where it genuinely saves time. I also have experience leading teams in Agile, Scrum and Kanban environments.",
     'about.p2':
       'I came to QA from development: I spent four years as a Frontend Developer. Knowing the code from the inside helps me write maintainable tests and understand how development teams think.',
     'about.p3':
@@ -79,10 +79,10 @@ export const ui = {
     'about.lang.3': 'Catalan',
     'about.lang.4': 'English',
     'about.timeline.0.period': '2026–present',
-    'about.timeline.0': 'Freelance Consultant - Functional Analysis, QA & Web Development',
-    'about.timeline.1': 'QA Engineer - Basetis',
-    'about.timeline.1.detail':
-      'Functional and regression testing across the QA cycle: requirements analysis, test case design, exploratory testing and bug reporting in Jira, alongside test automation, in Agile/Scrum teams.',
+    'about.timeline.0':
+      'Freelance Consultant - QA, Functional Analysis & Web Development',
+    'about.timeline.1':
+      'QA Engineer - Basetis · Manual and automated testing, team management',
     'about.timeline.2': 'Frontend Developer - GFT Group',
     'about.timeline.3':
       'Customer service & international relations - Airbnb, Booking.com, Institut Marquès',
@@ -142,7 +142,7 @@ export const ui = {
 
     'home.page.title': 'Gabriele Scano, QA Engineer',
     'home.page.description':
-      'QA Engineer freelance en Barcelona. Automatización de tests con Playwright + TypeScript, análisis funcional shift-left e IA aplicada al QA.',
+      'QA Engineer freelance en Barcelona: del análisis de requisitos al testing manual y exploratorio, hasta la automatización de tests con Playwright + TypeScript.',
 
     'nav.projects': 'Proyectos',
     'nav.demo': 'Demo en vivo',
@@ -192,7 +192,7 @@ export const ui = {
     'about.subheading': 'Trayectoria profesional.',
     'about.open': 'Disponible para proyectos freelance y nuevas oportunidades en QA, en Barcelona y en remoto.',
     'about.p1':
-      'Soy QA Engineer y combino testing funcional y automatización con herramientas de IA en todo el ciclo de QA, desde el análisis de requisitos hasta la generación de tests y el triage de bugs. También tengo experiencia liderando equipos en entornos Agile, Scrum y Kanban.',
+      'Soy QA Engineer y cubro todo el ciclo de la calidad: del análisis de requisitos al testing manual (funcional, exploratorio, de regresión), de la automatización al triage de bugs, usando IA donde de verdad ahorra tiempo. También tengo experiencia liderando equipos en entornos Agile, Scrum y Kanban.',
     'about.p2':
       'Llegué al QA desde el desarrollo: trabajé cuatro años como Frontend Developer. Conocer el código desde dentro me ayuda a escribir tests mantenibles y a entender cómo piensan los equipos de desarrollo.',
     'about.p3':
@@ -206,10 +206,10 @@ export const ui = {
     'about.lang.3': 'Catalán',
     'about.lang.4': 'Inglés',
     'about.timeline.0.period': '2026–hoy',
-    'about.timeline.0': 'Consultor freelance - Análisis funcional, QA y desarrollo web',
-    'about.timeline.1': 'QA Engineer - Basetis',
-    'about.timeline.1.detail':
-      'Testing funcional y de regresión en todo el ciclo de QA: análisis de requisitos, diseño de casos de prueba, testing exploratorio y reporte de bugs en Jira, junto con la automatización de tests, en equipos Agile/Scrum.',
+    'about.timeline.0':
+      'Consultor freelance - QA, análisis funcional y desarrollo web',
+    'about.timeline.1':
+      'QA Engineer - Basetis · Testing manual y automatizado, gestión de equipo',
     'about.timeline.2': 'Frontend Developer - GFT Group',
     'about.timeline.3':
       'Atención al cliente y relaciones internacionales - Airbnb, Booking.com, Institut Marquès',
@@ -269,7 +269,7 @@ export const ui = {
 
     'home.page.title': 'Gabriele Scano, QA Engineer',
     'home.page.description':
-      'QA Engineer freelance a Barcellona. Automazione dei test con Playwright + TypeScript, analisi funzionale shift-left e QA potenziato dall’IA.',
+      'QA Engineer freelance a Barcellona: dall’analisi dei requisiti al testing manuale ed esplorativo, fino all’automazione dei test con Playwright + TypeScript.',
 
     'nav.projects': 'Progetti',
     'nav.demo': 'Demo live',
@@ -319,7 +319,7 @@ export const ui = {
     'about.subheading': 'Formazione e percorso professionale.',
     'about.open': 'Disponibile per progetti freelance e ruoli QA, a Barcellona e da remoto.',
     'about.p1':
-      'Sono un QA Engineer e unisco testing funzionale e automazione a strumenti di IA lungo tutto il ciclo di QA, dall’analisi dei requisiti alla generazione dei test e al triage dei bug. Ho anche esperienza nella guida di team in contesti Agile, Scrum e Kanban.',
+      'Sono un QA Engineer e copro l’intero ciclo della qualità: dall’analisi dei requisiti al testing manuale (funzionale, esplorativo, di regressione), dall’automazione al triage dei bug, usando l’IA dove fa davvero risparmiare tempo. Ho anche esperienza nella guida di team in contesti Agile, Scrum e Kanban.',
     'about.p2':
       'Sono arrivato al QA dallo sviluppo: ho lavorato quattro anni come Frontend Developer. Conoscere il codice dall’interno mi aiuta a scrivere test manutenibili e a capire come ragionano i team di sviluppo.',
     'about.p3':
@@ -333,10 +333,10 @@ export const ui = {
     'about.lang.3': 'Catalano',
     'about.lang.4': 'Inglese',
     'about.timeline.0.period': '2026–oggi',
-    'about.timeline.0': 'Consulente freelance - Analisi funzionale, QA e sviluppo web',
-    'about.timeline.1': 'QA Engineer - Basetis',
-    'about.timeline.1.detail':
-      'Testing funzionale e di regressione lungo tutto il ciclo di QA: analisi dei requisiti, progettazione dei test case, testing esplorativo e bug reporting su Jira, insieme all’automazione dei test, in team Agile/Scrum.',
+    'about.timeline.0':
+      'Consulente freelance - QA, analisi funzionale e sviluppo web',
+    'about.timeline.1':
+      'QA Engineer - Basetis · Testing manuale e automatizzato, gestione del team',
     'about.timeline.2': 'Frontend Developer - GFT Group',
     'about.timeline.3':
       'Assistenza clienti e relazioni internazionali - Airbnb, Booking.com, Institut Marquès',

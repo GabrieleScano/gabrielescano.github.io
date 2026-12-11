@@ -90,17 +90,38 @@ const timeline = [
     heading: t('about.timeline.tech'),
     primary: true,
     items: [
-      { period: t('about.timeline.0.period'), role: t('about.timeline.0') },
-      { period: '2023–2026', role: t('about.timeline.1') },
-      { period: '2018–2022', role: t('about.timeline.2') },
+      {
+        period: t('about.timeline.0.period'),
+        role: t('about.timeline.0'),
+        clients: clientSites.map((site) => site.name),
+      },
+      {
+        period: '2023–2026',
+        role: t('about.timeline.1'),
+        clients: [
+          'Fundació La Pedrera',
+          'AMB',
+          'Lucta',
+          'Areas',
+          'Fundació Joia',
+          'Fira de Barcelona',
+          'Ajuntament de Barcelona',
+          'ISDIN',
+        ],
+      },
+      {
+        period: '2018–2022',
+        role: t('about.timeline.2'),
+        clients: ['Banc Sabadell', 'Volkswagen Financial Services', 'Solvia'],
+      },
     ],
   },
   {
     heading: t('about.timeline.before'),
     primary: false,
     items: [
-      { period: '2014–2018', role: t('about.timeline.3') },
-      { period: '2005–2011', role: t('about.timeline.4') },
+      { period: '2014–2018', role: t('about.timeline.3'), clients: [] },
+      { period: '2005–2011', role: t('about.timeline.4'), clients: [] },
     ],
   },
 ];
@@ -279,6 +300,11 @@ const timeline = [
                         </span>
                         <span class={group.primary ? 'text-sm text-ink' : 'text-[13px] text-muted'}>
                           {item.role}
+                          {item.clients.length > 0 && (
+                            <span class="mt-1 block text-[13px] leading-relaxed text-muted">
+                              {t('about.timeline.for')} {item.clients.join(', ')}
+                            </span>
+                          )}
                         </span>
                       </li>
                     ))}

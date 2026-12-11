@@ -1,6 +1,13 @@
 export const defaultLang = 'en' as const;
-export const languages = { en: 'English', es: 'Español' } as const;
+export const languages = { en: 'English', es: 'Español', it: 'Italiano' } as const;
 export type Lang = keyof typeof languages;
+
+/** Accessible name of each language-switcher link, written in the target language. */
+export const switchLabels: Record<Lang, string> = {
+  en: 'Switch to English',
+  es: 'Cambiar a español',
+  it: 'Passa all’italiano',
+};
 
 export const ui = {
   en: {
@@ -18,7 +25,6 @@ export const ui = {
     'nav.theme': 'Toggle dark mode',
     'nav.menu': 'Toggle menu',
     'nav.connect': 'Connect',
-    'nav.language': 'Switch to Spanish',
 
     'hero.title.line1': "I'm Gabriele,",
     'hero.title.line2': 'QA Engineer.',
@@ -141,7 +147,6 @@ export const ui = {
     'nav.theme': 'Alternar modo oscuro',
     'nav.menu': 'Alternar menú',
     'nav.connect': 'Contacto',
-    'nav.language': 'Switch to English',
 
     'hero.title.line1': 'Soy Gabriele,',
     'hero.title.line2': 'QA Engineer.',
@@ -248,5 +253,127 @@ export const ui = {
     'privacy.page.description': 'Cómo usa este sitio Google Analytics y cookies, y cómo desactivarlas.',
     'privacy.updated': 'Última actualización',
     'privacy.title': 'Política de privacidad',
+  },
+  it: {
+    'skip.content': 'Vai al contenuto',
+
+    'home.page.title': 'Gabriele Scano, QA Engineer',
+    'home.page.description':
+      'QA Engineer freelance a Barcellona. Automazione dei test con Playwright + TypeScript, analisi funzionale shift-left e QA potenziato dall’IA.',
+
+    'nav.projects': 'Progetti',
+    'nav.demo': 'Demo live',
+    'nav.approach': 'Metodo',
+    'nav.about': 'Chi sono',
+    'nav.linkedin': 'Profilo LinkedIn',
+    'nav.theme': 'Attiva/disattiva modalità scura',
+    'nav.menu': 'Apri/chiudi menu',
+    'nav.connect': 'Contatti',
+
+    'hero.title.line1': 'Sono Gabriele,',
+    'hero.title.line2': 'QA Engineer.',
+    'hero.lead.pre':
+      'Chiarisco i requisiti, prevengo i difetti fin dall’inizio e creo test automatizzati di cui i team possono fidarsi. Meno conta dei bug, più attenzione al ',
+    'hero.lead.em': 'perché',
+    'hero.lead.post': ' si verificano.',
+    'hero.cta.projects': 'Vedi i progetti',
+    'hero.location': 'Barcellona · Ibrido / Remoto',
+
+    'projects.heading': 'Progetti in evidenza',
+    'projects.subheading': 'Autonomi ed eseguibili: clona, esegui e analizza dall’inizio alla fine.',
+    'projects.stat.tests': 'test automatizzati',
+    'projects.stat.ci': '3 pipeline di CI verdi',
+    'projects.stat.coverage': 'cross-browser · API · carico',
+    'projects.back': '← Tutti i progetti',
+    'projects.repo': 'GitHub ↗',
+
+    'work.heading': 'Siti web per clienti',
+    'work.subheading': 'Progetti freelance, dai requisiti alla messa online.',
+    'work.visit': 'Visita il sito ↗',
+
+    'approach.heading': 'Come lavoro',
+    'approach.shiftleft.title': 'shift-left',
+    'approach.shiftleft.body':
+      'Il difetto più economico da correggere è un requisito ambiguo. Trasformo le user story in scenari chiari e verificabili prima che venga scritta una sola riga di codice.',
+    'approach.automation.title': 'automazione che dura',
+    'approach.automation.body':
+      'Design manutenibile (Page Object Model, locator semantici, asserzioni web-first, test isolati), perché le suite restino affidabili man mano che crescono.',
+    'approach.ai.title': 'IA, con giudizio',
+    'approach.ai.body':
+      'Uso l’IA per accelerare la progettazione dei test e la revisione dei requisiti, sempre validata e circoscritta, senza mai sostituire il giudizio ingegneristico.',
+
+    'about.heading': 'Chi sono',
+    'about.subheading': 'Formazione e percorso professionale.',
+    'about.open': 'Disponibile per progetti freelance e ruoli QA, a Barcellona e da remoto.',
+    'about.p1':
+      'Sono un QA Engineer e unisco testing funzionale e automazione a strumenti di IA lungo tutto il ciclo di QA, dall’analisi dei requisiti alla generazione dei test e al triage dei bug. Ho anche esperienza nella guida di team in contesti Agile, Scrum e Kanban.',
+    'about.p2':
+      'Sono arrivato al QA dallo sviluppo: ho lavorato quattro anni come Frontend Developer. Conoscere il codice dall’interno mi aiuta a scrivere test manutenibili e a capire come ragionano i team di sviluppo.',
+    'about.p3':
+      'Prima della tecnologia ho trascorso più di dieci anni tra gestione culturale e assistenza clienti: ho coordinato produzioni teatrali, ho fatto parte del team che organizza un premio europeo di architettura e mi sono occupato di mediazione internazionale per Airbnb e Booking.com. Da lì vengono le competenze che uso ogni giorno: capire i requisiti, comunicare con gli stakeholder e individuare i problemi per tempo.',
+    'about.p4':
+      'Ho una laurea in Storia dell’Arte e Beni Culturali (Università degli Studi di Cagliari) e un Master in Gestione Culturale (Universitat de Barcelona), e mi appassionano in particolare i progetti con impatto sociale.',
+    'about.linkedin': 'Collegati su LinkedIn',
+    'about.languages': 'Lingue',
+    'about.lang.1': 'Italiano (madrelingua)',
+    'about.lang.2': 'Spagnolo',
+    'about.lang.3': 'Catalano',
+    'about.lang.4': 'Inglese',
+    'about.timeline.0.period': '2026–oggi',
+    'about.timeline.0': 'Consulente freelance - Analisi funzionale, QA e sviluppo web',
+    'about.timeline.1': 'QA Engineer - Basetis',
+    'about.timeline.2': 'Frontend Developer - GFT Group',
+    'about.timeline.3':
+      'Assistenza clienti e relazioni internazionali - Airbnb, Booking.com, Institut Marquès',
+    'about.timeline.4': 'Gestione culturale - Fundació Mies van der Rohe, Teatro e Danza',
+
+    'contact.cta': 'Parliamone',
+    'contact.email.write': 'Email',
+    'contact.email.copy': 'Copia',
+    'contact.email.copy.sr': 'indirizzo email',
+    'contact.email.copied': 'Copiato ✓',
+    'contact.close': 'Chiudi le opzioni di contatto',
+    'footer.built': 'Realizzato con Astro · testato con Playwright',
+    'footer.privacy': 'Privacy',
+    'footer.cookies': 'Preferenze cookie',
+
+    'cookie.text':
+      'Questo sito usa Google Analytics per capire come viene utilizzato. Nessun cookie analitico viene installato finché non accetti. Leggi la',
+    'cookie.link': 'privacy policy',
+    'cookie.reject': 'Rifiuta',
+    'cookie.accept': 'Accetta',
+    'cookie.aria': 'Consenso ai cookie',
+
+    'demo.eyebrow': 'requirements-analyzer · live',
+    'demo.title': 'Analizza una user story',
+    'demo.lead':
+      'Shift-left, in tempo reale. Incolla una storia e i suoi criteri di accettazione: il motore di regole deterministico segnala ambiguità, casi limite mancanti e problemi di verificabilità, e assegna un punteggio a quanto il requisito è chiaro e verificabile.',
+    'demo.note':
+      'Nota: il motore di regole analizza testo in inglese, quindi la storia, i criteri e i risultati qui sotto restano in inglese.',
+    'demo.page.title': 'Demo live · requirements-analyzer',
+    'demo.page.description':
+      'Incolla una user story e i criteri di accettazione e guarda in tempo reale ambiguità, casi limite mancanti e un punteggio di chiarezza: lo stesso motore di regole della CLI, eseguito nel tuo browser.',
+
+    'demo.widget.tryExample': 'Prova un esempio',
+    'demo.widget.flawed': 'Storia con problemi',
+    'demo.widget.clean': 'Storia chiara',
+    'demo.widget.clear': 'Svuota',
+    'demo.widget.userStory': 'User story',
+    'demo.widget.criteria': 'Criteri di accettazione',
+    'demo.widget.criteriaHint': '(uno per riga)',
+    'demo.widget.runsInBrowser':
+      'Funziona interamente nel tuo browser, con lo stesso motore di regole deterministico della CLI. Nessun dato lascia questa pagina.',
+    'demo.widget.clarityScore': 'Punteggio di chiarezza',
+
+    'projectDetail.tryDemo': 'Prova la demo live ↗',
+    'projectDetail.viewRepo': 'Vedi il repository ↗',
+    'projectDetail.ciPipeline': 'Pipeline di CI ↗',
+    'projectDetail.liveReport': 'Report dei test live ↗',
+    'projectDetail.perfTrends': 'Andamento delle prestazioni ↗',
+
+    'privacy.page.title': 'Privacy Policy · Gabriele Scano',
+    'privacy.page.description': 'Come questo sito usa Google Analytics e i cookie, e come disattivarli.',
+    'privacy.updated': 'Ultimo aggiornamento',
+    'privacy.title': 'Privacy Policy',
   },
 } as const;

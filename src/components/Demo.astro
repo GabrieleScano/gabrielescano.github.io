@@ -156,7 +156,7 @@ const tone = toneFor(initial.clarityScore, lang);
 <script>
   import { analyze } from '../lib/reqcheck/analyze';
   import type { Finding } from '../lib/reqcheck/types';
-  import { demoCopy, toneFor, tint, SEVERITY_COLOR, FINDING_CLASSES as C } from './demoPresentation';
+  import { demoCopy, demoLang, toneFor, tint, SEVERITY_COLOR, FINDING_CLASSES as C } from './demoPresentation';
 
   const EXAMPLES: Record<'flawed' | 'clean', { story: string; criteria: string }> = {
     flawed: {
@@ -179,7 +179,7 @@ const tone = toneFor(initial.clarityScore, lang);
     },
   };
 
-  const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+  const lang = demoLang(document.documentElement.lang);
   const copy = demoCopy(lang);
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;

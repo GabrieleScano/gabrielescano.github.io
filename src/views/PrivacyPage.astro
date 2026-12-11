@@ -6,9 +6,7 @@ import { getLang, useTranslations } from '../i18n/utils';
 
 const lang = getLang(Astro.currentLocale);
 const t = useTranslations(lang);
-const isEs = lang === 'es';
-
-const lastUpdated = isEs ? 'Septiembre de 2026' : 'September 2026';
+const lastUpdated = { en: 'September 2026', es: 'Septiembre de 2026', it: 'Settembre 2026' }[lang];
 ---
 
 <BaseLayout title={t('privacy.page.title')} description={t('privacy.page.description')}>
@@ -25,7 +23,83 @@ const lastUpdated = isEs ? 'Septiembre de 2026' : 'September 2026';
 
       <div class="prose prose-neutral mt-10 max-w-none">
         {
-          isEs ? (
+          lang === 'it' ? (
+            <Fragment>
+              <h2>Quali dati raccoglie questo sito</h2>
+              <p>
+                Questo è un portfolio personale. Non ha account utente, non
+                vende nulla e non raccoglie dati personali tramite moduli.
+                L’unica raccolta di dati attiva è{' '}
+                <strong>Google Analytics 4</strong>, usato per capire quante
+                persone visitano il sito e quali pagine trovano utili.
+              </p>
+
+              <h2>Cookie e consenso</h2>
+              <p>
+                Alla prima visita vedrai un banner che ti chiede se accetti i
+                cookie analitici:
+              </p>
+              <ul>
+                <li>
+                  <strong>Accetta</strong>: Google Analytics può memorizzare
+                  nel tuo browser un identificatore anonimo basato su cookie,
+                  così le visite ripetute possono essere riconosciute nelle
+                  statistiche aggregate.
+                </li>
+                <li>
+                  <strong>Rifiuta</strong>: non viene memorizzato alcun
+                  cookie analitico. Il{' '}
+                  <a
+                    href="https://support.google.com/analytics/answer/9976101"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Consent Mode
+                  </a>{' '}
+                  di Google mantiene bloccata la memorizzazione analitica e al
+                  massimo vengono inviati segnali aggregati senza cookie.
+                </li>
+              </ul>
+              <p>
+                La tua scelta viene salvata nel <code>localStorage</code> del
+                browser (non è un cookie) così non ti verrà richiesta di
+                nuovo. Puoi cambiare idea in qualsiasi momento con il link{' '}
+                <strong>"Preferenze cookie"</strong> nel footer.
+              </p>
+
+              <h2>Anonimizzazione dell’IP</h2>
+              <p>
+                Google Analytics su questo sito è configurato con
+                l’anonimizzazione dell’IP, quindi il tuo indirizzo IP completo
+                non viene mai memorizzato.
+              </p>
+
+              <h2>Terze parti</h2>
+              <p>
+                I dati analitici sono trattati da Google, secondo la sua{' '}
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">
+                  Privacy Policy
+                </a>. Nessun dato viene condiviso con altre terze parti.
+              </p>
+
+              <h2>Le tue scelte</h2>
+              <p>
+                Puoi rifiutare o revocare il consenso analitico in qualsiasi
+                momento dal link nel footer, oppure bloccare completamente
+                Google Analytics dalle impostazioni dei cookie del browser o
+                con un’estensione come il{' '}
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">
+                  componente aggiuntivo per la disattivazione di Google Analytics
+                </a>.
+              </p>
+
+              <h2>Contatti</h2>
+              <p>
+                Domande su questa policy? Scrivi a{' '}
+                <a href="mailto:gabrielescano.bcn@gmail.com">gabrielescano.bcn@gmail.com</a>.
+              </p>
+            </Fragment>
+          ) : lang === 'es' ? (
             <Fragment>
               <h2>Qué recopila este sitio</h2>
               <p>

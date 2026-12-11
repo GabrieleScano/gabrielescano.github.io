@@ -5,7 +5,7 @@
  */
 import type { Severity } from '../lib/reqcheck/types';
 
-type Lang = 'en' | 'es';
+import type { Lang } from '../i18n/ui';
 
 export const SEVERITY_COLOR: Record<Severity, string> = {
   high: 'var(--color-high)',
@@ -28,9 +28,19 @@ const COPY = {
     empty: 'Pega una historia de usuario y sus criterios para analizarlos.',
     findings: (n: number) => `${n} hallazgo${n === 1 ? '' : 's'}`,
   },
+  it: {
+    severity: { high: 'ALTA', medium: 'MEDIA', low: 'BASSA' },
+    tone: { clear: 'Chiaro', needsWork: 'Da migliorare', unclear: 'Poco chiaro' },
+    noIssues: 'Nessun problema rilevato. I criteri sembrano chiari e verificabili.',
+    empty: 'Incolla una user story e i suoi criteri per analizzarli.',
+    findings: (n: number) => `${n} ${n === 1 ? 'segnalazione' : 'segnalazioni'}`,
+  },
 } as const;
 
 export const demoCopy = (lang: Lang) => COPY[lang];
+
+/** Resolves <html lang> on the client without bundling the whole UI dictionary. */
+export const demoLang = (value: string): Lang => (value in COPY ? (value as Lang) : 'en');
 
 export function toneFor(score: number, lang: Lang): { color: string; label: string } {
   const { tone } = COPY[lang];

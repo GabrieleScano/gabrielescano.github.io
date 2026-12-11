@@ -184,3 +184,32 @@ test.describe('Live demo', () => {
     await expect(page.locator('#reqcheck-findings li')).toHaveCount(0);
   });
 });
+
+test.describe('Italian locale', () => {
+  test('serves the home page in Italian', async ({ page }) => {
+    await page.goto('/it/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Sono Gabriele');
+    await expect(page.locator('#projects article')).toHaveCount(4);
+  });
+
+  test('switches between the three languages on the same page', async ({ page }) => {
+    await page.goto('/projects/test-triage-kit/');
+    await page.getByRole('link', { name: 'Passa all’italiano' }).click();
+    await expect(page).toHaveURL(/\/it\/projects\/test-triage-kit\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+
+    await page.getByRole('link', { name: 'Cambiar a español' }).click();
+    await expect(page).toHaveURL(/\/es\/projects\/test-triage-kit\/$/);
+
+    await page.getByRole('link', { name: 'Switch to English' }).click();
+    await expect(page).toHaveURL(/\/projects\/test-triage-kit\/$/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+  test('localises the live demo copy in the browser', async ({ page }) => {
+    await page.goto('/it/demo');
+    await page.getByRole('button', { name: 'Storia chiara' }).click();
+    await expect(page.locator('#reqcheck-score-label')).toHaveText('Chiaro');
+  });
+});

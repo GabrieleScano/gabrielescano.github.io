@@ -1,7 +1,13 @@
-import { ui, defaultLang, type Lang } from './ui';
+import { ui, defaultLang, languages, type Lang } from './ui';
+
+export const langs = Object.keys(languages) as Lang[];
+
+export function isLang(value: string | undefined): value is Lang {
+  return value !== undefined && (langs as string[]).includes(value);
+}
 
 export function getLang(astroCurrentLocale: string | undefined): Lang {
-  return astroCurrentLocale === 'es' ? 'es' : defaultLang;
+  return isLang(astroCurrentLocale) ? astroCurrentLocale : defaultLang;
 }
 
 export function useTranslations(lang: Lang) {
@@ -10,16 +16,18 @@ export function useTranslations(lang: Lang) {
   };
 }
 
-/** '' for English (unprefixed root), '/es' for Spanish. Prepend to any internal path. */
+/** '' for English (unprefixed root), '/es' or '/it' otherwise. Prepend to any internal path. */
 export function localeBase(lang: Lang): string {
-  return lang === 'es' ? '/es' : '';
+  return lang === defaultLang ? '' : `/${lang}`;
 }
 
-/** Maps the current URL to its equivalent path in the other locale, for the language switcher. */
+const localePrefix = new RegExp(
+  `^/(${langs.filter((l) => l !== defaultLang).join('|')})(/|$)`,
+);
+
+/** Maps the current URL to its equivalent path in another locale, for the language switcher. */
 export function switchLocalePath(pathname: string, targetLang: Lang): string {
-  const withoutEsPrefix = pathname.replace(/^\/es(\/|$)/, '/');
-  if (targetLang === 'es') {
-    return withoutEsPrefix === '/' ? '/es/' : `/es${withoutEsPrefix}`;
-  }
-  return withoutEsPrefix;
+  const unprefixed = pathname.replace(localePrefix, '/');
+  if (targetLang === defaultLang) return unprefixed;
+  return unprefixed === '/' ? `/${targetLang}/` : `/${targetLang}${unprefixed}`;
 }

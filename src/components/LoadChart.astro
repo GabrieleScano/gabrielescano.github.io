@@ -4,7 +4,38 @@ import Check from './Check.astro';
 import { getLang } from '../i18n/utils';
 
 const lang = getLang(Astro.currentLocale);
-const isEs = lang === 'es';
+
+const COPY = {
+  en: {
+    requests: 'requests', p95: 'p95 latency', errorRate: 'error rate', max: 'max latency',
+    peakVus: 'peak VUs', median: 'median', vus: 'virtual users',
+    title: (vus: number) => `K6 load test: staged ramp to ${vus} VUs`,
+    aria: (max: number, vus: number, fail: number) =>
+      `Latency over time during the load test: 95th-percentile peaks around ${max} milliseconds at ${vus} virtual users, with a ${fail}% error rate.`,
+  },
+  es: {
+    requests: 'peticiones', p95: 'latencia p95', errorRate: 'tasa de error', max: 'latencia máxima',
+    peakVus: 'VUs pico', median: 'mediana', vus: 'usuarios virtuales',
+    title: (vus: number) => `Test de carga K6: rampa escalonada hasta ${vus} VUs`,
+    aria: (max: number, vus: number, fail: number) =>
+      `Latencia a lo largo del test de carga: el percentil 95 alcanza un pico de ${max} milisegundos con ${vus} usuarios virtuales, con una tasa de error del ${fail}%.`,
+  },
+  it: {
+    requests: 'richieste', p95: 'latenza p95', errorRate: 'tasso di errore', max: 'latenza massima',
+    peakVus: 'VU di picco', median: 'mediana', vus: 'utenti virtuali',
+    title: (vus: number) => `Test di carico K6: rampa a gradini fino a ${vus} VU`,
+    aria: (max: number, vus: number, fail: number) =>
+      `Latenza nel corso del test di carico: il 95° percentile raggiunge un picco di circa ${max} millisecondi con ${vus} utenti virtuali, con un tasso di errore del ${fail}%.`,
+  },
+} as const;
+const c = COPY[lang];
+
+/** Tooltip words for the client script. */
+const tipLabels = {
+  en: { median: 'median', reqs: 'reqs', errors: 'errors' },
+  es: { median: 'mediana', reqs: 'peticiones', errors: 'errores' },
+  it: { median: 'mediana', reqs: 'richieste', errors: 'errori' },
+}[lang];
 
 const { summary, series } = data;
 
@@ -47,32 +78,27 @@ const yTicks = [0, 0.25, 0.5, 0.75, 1].map((f) => ({
 }));
 const xTicks = [0, 30, 60, 90, 120, tMax].map((t) => ({ t, px: x(t) }));
 
-const stats = isEs
-  ? [
-      { label: 'peticiones', value: summary.requests.toLocaleString() },
-      { label: 'latencia p95', value: `${summary.p95} ms` },
-      { label: 'tasa de error', value: `${summary.failRate}%` },
-      { label: 'latencia máxima', value: `${summary.max} ms` },
-      { label: 'VUs pico', value: String(summary.vusMax) },
-    ]
-  : [
-      { label: 'requests', value: summary.requests.toLocaleString() },
-      { label: 'p95 latency', value: `${summary.p95} ms` },
-      { label: 'error rate', value: `${summary.failRate}%` },
-      { label: 'max latency', value: `${summary.max} ms` },
-      { label: 'peak VUs', value: String(summary.vusMax) },
-    ];
+const stats = [
+  { label: c.requests, value: summary.requests.toLocaleString() },
+  { label: c.p95, value: `${summary.p95} ms` },
+  { label: c.errorRate, value: `${summary.failRate}%` },
+  { label: c.max, value: `${summary.max} ms` },
+  { label: c.peakVus, value: String(summary.vusMax) },
+];
 ---
 
 <figure class="rounded-2xl border border-line bg-surface p-5 sm:p-7">
   <figcaption class="mb-5">
     <h3 class="font-display text-lg font-semibold tracking-tight text-ink">
-      {isEs
-        ? `Test de carga K6: rampa escalonada hasta ${summary.vusMax} VUs`
-        : `K6 load test: staged ramp to ${summary.vusMax} VUs`}
+      {c.title(summary.vusMax)}
     </h3>
     <p class="mt-1 text-sm text-muted">
-      {isEs ? (
+      {lang === 'it' ? (
+        <>
+          Un’esecuzione reale di <code class="font-mono text-xs">k6/load.js</code> contro la sandbox pubblica di restful-booker:
+          salita → regime → picco → discesa in {summary.durationSec}s.
+        </>
+      ) : lang === 'es' ? (
         <>
           Una ejecución real de <code class="font-mono text-xs">k6/load.js</code> contra el sandbox público de restful-booker:
           subida → estable → pico → bajada durante {summary.durationSec}s.
@@ -100,14 +126,18 @@ const stats = isEs
     }
   </dl>
 
-  <div id="k6-chart" class="relative" data-points={JSON.stringify(points)} data-dims={`${W},${H}`}>
+  <div
+    id="k6-chart"
+    class="relative"
+    data-points={JSON.stringify(points)}
+    data-dims={`${W},${H}`}
+    data-labels={JSON.stringify(tipLabels)}
+  >
     <svg
       viewBox={`0 0 ${W} ${H}`}
       class="w-full"
       role="img"
-      aria-label={isEs
-        ? `Latencia a lo largo del test de carga: el percentil 95 alcanza un pico de ${summary.max} milisegundos con ${summary.vusMax} usuarios virtuales, con una tasa de error del ${summary.failRate}%.`
-        : `Latency over time during the load test: 95th-percentile peaks around ${summary.max} milliseconds at ${summary.vusMax} virtual users, with a ${summary.failRate}% error rate.`}
+      aria-label={c.aria(summary.max, summary.vusMax, summary.failRate)}
     >
       <!-- grid + y axis (latency) -->
       {
@@ -146,9 +176,9 @@ const stats = isEs
 
     <!-- legend -->
     <div class="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted">
-      <span class="inline-flex items-center gap-2"><span class="inline-block h-0.5 w-5" style="background:var(--color-accent)"></span> {isEs ? 'latencia p95' : 'p95 latency'}</span>
-      <span class="inline-flex items-center gap-2"><span class="inline-block h-0.5 w-5 border-t-2 border-dashed" style="border-color:var(--color-muted)"></span> {isEs ? 'mediana' : 'median'}</span>
-      <span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-3.5 rounded-sm" style="background:color-mix(in srgb, var(--color-accent) 14%, var(--color-surface))"></span> {isEs ? 'usuarios virtuales' : 'virtual users'}</span>
+      <span class="inline-flex items-center gap-2"><span class="inline-block h-0.5 w-5" style="background:var(--color-accent)"></span> {c.p95}</span>
+      <span class="inline-flex items-center gap-2"><span class="inline-block h-0.5 w-5 border-t-2 border-dashed" style="border-color:var(--color-muted)"></span> {c.median}</span>
+      <span class="inline-flex items-center gap-2"><span class="inline-block h-2.5 w-3.5 rounded-sm" style="background:color-mix(in srgb, var(--color-accent) 14%, var(--color-surface))"></span> {c.vus}</span>
     </div>
 
     <!-- tooltip -->
@@ -177,7 +207,7 @@ const stats = isEs
     const dot95 = document.getElementById('k6-dot95')!;
     const dot50 = document.getElementById('k6-dot50')!;
     const tip = document.getElementById('k6-tip')!;
-    const isEs = document.documentElement.lang === 'es';
+    const L: { median: string; reqs: string; errors: string } = JSON.parse(root.dataset.labels!);
 
     const nearest = (vbX: number): P =>
       points.reduce((a, b) => (Math.abs(b.px - vbX) < Math.abs(a.px - vbX) ? b : a));
@@ -196,15 +226,11 @@ const stats = isEs
       tip.style.display = 'block';
       tip.style.left = `${(p.px / W) * rect.width}px`;
       tip.style.top = `${(p.pyP95 / 320) * rect.height}px`;
-      tip.innerHTML = isEs
-        ? `<div class="font-mono text-ink">${p.t}s · ${p.vus} VUs</div>` +
-          `<div class="mt-1 text-muted">p95 <span class="text-ink">${p.p95} ms</span></div>` +
-          `<div class="text-muted">mediana <span class="text-ink">${p.p50} ms</span></div>` +
-          `<div class="text-muted">${p.reqs} peticiones · ${p.errors} errores</div>`
-        : `<div class="font-mono text-ink">${p.t}s · ${p.vus} VUs</div>` +
-          `<div class="mt-1 text-muted">p95 <span class="text-ink">${p.p95} ms</span></div>` +
-          `<div class="text-muted">median <span class="text-ink">${p.p50} ms</span></div>` +
-          `<div class="text-muted">${p.reqs} reqs · ${p.errors} errors</div>`;
+      tip.innerHTML =
+        `<div class="font-mono text-ink">${p.t}s · ${p.vus} VUs</div>` +
+        `<div class="mt-1 text-muted">p95 <span class="text-ink">${p.p95} ms</span></div>` +
+        `<div class="text-muted">${L.median} <span class="text-ink">${p.p50} ms</span></div>` +
+        `<div class="text-muted">${p.reqs} ${L.reqs} · ${p.errors} ${L.errors}</div>`;
     };
 
     const hide = () => {

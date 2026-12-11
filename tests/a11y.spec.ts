@@ -10,6 +10,7 @@ const pages = {
   'project detail': '/projects/ai-augmented-e2e/',
   'live demo': '/demo',
   'load chart': '/projects/api-performance-suite/',
+  'home (Italian)': '/it/',
 };
 
 for (const [name, path] of Object.entries(pages)) {
